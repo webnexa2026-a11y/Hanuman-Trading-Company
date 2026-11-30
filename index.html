@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanuman Trading Company — Wholesale Kirana & Commodities ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #F8F7F4;
+      color: #1E293B;
+    }
+
+    /* Clean light-mode scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Hide number input arrows for cleaner rate/qty typing */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+
+    /* Dedicated A4 PDF / Print Styles */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11.5px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .page-break-inside-avoid {
+        break-inside: avoid;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #CBD5E1 !important;
+        padding: 6px 8px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Feedback Banner (No alert() used) -->
+  <div id="toast-box" class="no-print fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium border border-slate-700">
+      <span id="toast-icon">✅</span>
+      <span id="toast-msg">Saved successfully</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="no-print bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand Identity: Hanuman Trading Company -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-700 text-white flex flex-col items-center justify-center font-extrabold shadow-sm border border-emerald-600">
+          <span class="text-base leading-none tracking-tight">HTC</span>
+          <span class="text-[9px] font-medium text-emerald-200 mt-0.5">EST. 1998</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight" data-en="Hanuman Trading Company" data-hi="हनुमान ट्रेडिंग कंपनी">
+              Hanuman Trading Company
+            </h1>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold" data-en="WHOLESALE ERP" data-hi="होलसेल मंडी सिस्टम">
+              WHOLESALE ERP
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5" data-en="Bulk Merchants: Pure Ghee, Edible Oils, Spices (Mirch), Sugar, Jaggery, Pulses & Kirana" data-hi="थोक विक्रेता: सभी प्रकार के घी, खाद्य तेल, मिर्च-मसाले, शक्कर, गुड़, दालें एवं संपूर्ण किराना">
+            Bulk Merchants: Pure Ghee, Edible Oils, Spices (Mirch), Sugar, Jaggery, Pulses & Kirana
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Date Badge, Reset & EN | हिंदी Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-xs text-amber-950 font-semibold">
+          <span>📅</span>
+          <span id="header-date-badge">30 Nov 2026</span>
+        </div>
+
+        <button onclick="resetDemoData()" title="Reset sample data" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-600 text-xs font-semibold border border-stone-200 transition" data-en="Reset Demo" data-hi="रीसेट">
+          Reset Demo
+        </button>
+
+        <!-- Primary English / Secondary Hindi Toggle -->
+        <div class="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-300">
+          <button onclick="setLanguage('en')" id="btn-lang-en" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white shadow-sm transition">
+            EN
+          </button>
+          <button onclick="setLanguage('hi')" id="btn-lang-hi" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition">
+            हिंदी
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1.5 pb-2.5 pt-1">
+      <button onclick="switchTab('billing')" id="tab-billing" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-emerald-800 text-white shadow-sm">
+        <span>🧾</span>
+        <span data-en="Bulk Billing & Today's Rates" data-hi="बल्क बिलिंग एवं आज का भाव">Bulk Billing & Today's Rates</span>
+      </button>
+      <button onclick="switchTab('reports')" id="tab-reports" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-stone-100 text-slate-700 hover:bg-stone-200">
+        <span>📄</span>
+        <span data-en="Any-Date Daily Report & PDF" data-hi="किसी भी दिन की रिपोर्ट व PDF">Any-Date Daily Report & PDF</span>
+      </button>
+      <button onclick="switchTab('rateboard')" id="tab-rateboard" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-stone-100 text-slate-700 hover:bg-stone-200">
+        <span>📈</span>
+        <span data-en="Daily Rate Board & Stock" data-hi="दैनिक भाव बोर्ड एवं स्टॉक">Daily Rate Board & Stock</span>
+      </button>
+      <button onclick="switchTab('khata')" id="tab-khata" class="nav-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-stone-100 text-slate-700 hover:bg-stone-200">
+        <span>📒</span>
+        <span data-en="Party Khata (Udhar Ledger)" data-hi="पार्टी खाता (उधारी रजिस्टर)">Party Khata (Udhar Ledger)</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: BULK BILLING & VISUAL PHOTO-TILE CATALOG                     -->
+    <!-- =================================================================== -->
+    <section id="view-billing" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left 7 Columns: Visual Photo-Style Catalog with Editable Today's Rate -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        
+        <!-- Search & Category Filter Header -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row gap-2.5 mb-3">
+            <div class="relative flex-1">
+              <span class="absolute left-3.5 top-2.5 text-slate-400">🔍</span>
+              <input type="text" id="billing-search" oninput="renderBillingCatalog()" 
+                placeholder="Search item in English or Hindi (e.g., Cow Ghee, Mustard Oil, Mirch, Sugar, Gud, Jeera)..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700 text-sm" />
+            </div>
+            <button onclick="document.getElementById('billing-search').value=''; renderBillingCatalog();" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs font-bold border border-stone-200" data-en="Clear" data-hi="साफ़ करें">
+              Clear
+            </button>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div id="billing-category-tabs" class="flex flex-wrap gap-1.5">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Photo-Style Product Grid -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-stone-100">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-800" id="catalog-section-title">All Wholesale Commodities</h2>
+              <p class="text-[11px] text-slate-500" data-en="Market rates fluctuate daily — type Today's Rate directly or adjust inside the bill" data-hi="बाज़ार भाव रोज़ बदलते हैं — सीधे आज का भाव डालें या बिल में बदलें">
+                Market rates fluctuate daily — type Today's Rate directly or adjust inside the bill
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold" id="catalog-count-badge">48 Items</span>
+          </div>
+
+          <div id="billing-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-[650px] overflow-y-auto pr-1">
+            <!-- Photo-style product cards injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Columns: Dynamic Wholesale Invoice Builder -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm sticky top-28">
+          
+          <!-- Bill Type & Date Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-200">
+            <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200">
+              <button onclick="setBillType('INVOICE')" id="btn-type-invoice" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white shadow-sm" data-en="Tax Invoice" data-hi="पक्का बिल">
+                Tax Invoice
+              </button>
+              <button onclick="setBillType('ESTIMATE')" id="btn-type-estimate" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900" data-en="Estimate / Quote" data-hi="कच्ची पर्ची">
+                Estimate / Quote
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="text-xs font-bold text-slate-600" data-en="Date:" data-hi="तारीख:">Date:</label>
+              <input type="date" id="bill-date" class="px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs font-bold bg-stone-50 text-slate-800" />
+            </div>
+          </div>
+
+          <!-- Party / Customer Selector -->
+          <div class="mb-3 bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-slate-800" data-en="Customer / Retailer / Party" data-hi="ग्राहक / दुकान / पार्टी का नाम">Customer / Retailer / Party</label>
+              <button onclick="openNewPartyModal()" class="text-xs font-extrabold text-emerald-800 hover:underline" data-en="+ Add New Party" data-hi="+ नई पार्टी जोड़ें">+ Add New Party</button>
+            </div>
+            <select id="bill-party-select" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <!-- Editable Cart Line Items -->
+          <div class="mb-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 pb-1.5 border-b border-stone-200">
+              <span><span data-en="Bill Items" data-hi="बिल आइटम">Bill Items</span> (<span id="cart-item-count">0</span>)</span>
+              <button onclick="clearCart()" class="text-rose-600 hover:underline font-bold" data-en="Clear All" data-hi="सब हटाएँ">Clear All</button>
+            </div>
+            <div id="cart-items-list" class="divide-y divide-stone-100 max-h-[270px] overflow-y-auto my-1">
+              <!-- Editable Qty & Rate rows injected here -->
+            </div>
+          </div>
+
+          <!-- Bulk Charges: Hammali, Freight, Discount -->
+          <div class="grid grid-cols-3 gap-2 py-2.5 border-t border-b border-stone-200 bg-stone-50 px-2.5 rounded-xl mb-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600" data-en="Loading / Hammali (₹)" data-hi="हम्माली / लोडिंग (₹)">Loading / Hammali (₹)</label>
+              <input type="number" id="bill-hammali" value="0" min="0" oninput="recalculateCart()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600" data-en="Freight / Bhada (₹)" data-hi="भाड़ा / ट्रांसपोर्ट (₹)">Freight / Bhada (₹)</label>
+              <input type="number" id="bill-freight" value="0" min="0" oninput="recalculateCart()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-bold bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600" data-en="Discount (₹)" data-hi="छूट (₹)">Discount (₹)</label>
+              <input type="number" id="bill-discount" value="0" min="0" oninput="recalculateCart()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-bold bg-white text-emerald-800" />
+            </div>
+          </div>
+
+          <!-- Payment Mode & Received Amount -->
+          <div class="grid grid-cols-2 gap-2.5 mb-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Payment Mode" data-hi="भुगतान का तरीका">Payment Mode</label>
+              <select id="bill-payment-mode" onchange="handlePaymentModeChange()" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold text-slate-800">
+                <option value="CASH">Cash (नकद)</option>
+                <option value="UPI">UPI / Bank Transfer</option>
+                <option value="CREDIT">Full Credit (पूरा उधार)</option>
+                <option value="PARTIAL">Partial Paid (आंशिक जमा)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Amount Received (₹)" data-hi="जमा राशि (₹)">Amount Received (₹)</label>
+              <input type="number" id="bill-paid-amount" value="0" min="0" oninput="updateDuePreview()" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-extrabold text-emerald-800" />
+            </div>
+          </div>
+
+          <!-- Grand Total Box -->
+          <div class="bg-slate-900 text-white p-3.5 rounded-xl mb-3 shadow-inner">
+            <div class="flex justify-between text-xs text-slate-300 mb-1">
+              <span data-en="Total Bulk Units (Tins/Bags/Boxes):" data-hi="कुल नग (टीन/बोरी/पेटी):">Total Bulk Units (Tins/Bags/Boxes):</span>
+              <span id="cart-total-packages" class="font-bold text-white">0 Units</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1">
+              <span data-en="Goods Subtotal:" data-hi="माल की कुल कीमत:">Goods Subtotal:</span>
+              <span id="cart-subtotal">₹0</span>
+            </div>
+            <div class="flex justify-between text-lg font-extrabold border-t border-slate-700 pt-1.5 mt-1 text-emerald-300">
+              <span data-en="Grand Total:" data-hi="कुल बिल राशि:">Grand Total:</span>
+              <span id="cart-grand-total">₹0</span>
+            </div>
+            <div class="flex justify-between text-xs text-amber-300 mt-1 font-bold">
+              <span data-en="Balance Udhar (Due):" data-hi="बाकी उधार:">Balance Udhar (Due):</span>
+              <span id="cart-due-amount">₹0</span>
+            </div>
+          </div>
+
+          <!-- Save & Print Actions -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="saveWholesaleBill(false)" class="py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+              <span>💾</span>
+              <span data-en="Save Bill" data-hi="बिल सेव करें">Save Bill</span>
+            </button>
+            <button onclick="saveWholesaleBill(true)" class="py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+              <span>🖨️</span>
+              <span data-en="Save & Export PDF" data-hi="सेव व PDF निकालें">Save & Export PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ANY-DATE FULL DAILY REPORT & ONE-CLICK PDF EXPORT            -->
+    <!-- =================================================================== -->
+    <section id="view-reports" class="hidden flex-col gap-5">
+      
+      <!-- Date Picker & Historical Quick-Jump Controls -->
+      <div class="no-print bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900" data-en="Any-Date Daily Consolidated Report & PDF Export" data-hi="किसी भी दिन का संपूर्ण हिसाब व PDF एक्सपोर्ट">
+              Any-Date Daily Consolidated Report & PDF Export
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-en="Select Today, 20 Days Ago, or 6 Years Ago — generate the full day's consolidated summary and download A4 PDF" data-hi="आज, 20 दिन पहले या 6 साल पहले की कोई भी तारीख चुनें और पूरे दिन का हिसाब A4 PDF में निकालें">
+              Select Today, 20 Days Ago, or 6 Years Ago — generate the full day's consolidated summary and download A4 PDF
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-2 bg-stone-100 px-3 py-2 rounded-xl border border-stone-300">
+              <label for="report-date-picker" class="text-xs font-bold text-slate-700" data-en="Select Date:" data-hi="तारीख चुनें:">Select Date:</label>
+              <input type="date" id="report-date-picker" onchange="renderDailyReport()" class="bg-white px-2.5 py-1 rounded-lg border border-stone-300 text-sm font-extrabold text-emerald-900 focus:outline-none" />
+            </div>
+
+            <button onclick="exportReportToPDF()" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+              <span>📥</span>
+              <span data-en="Export / Print Full Day PDF" data-hi="इस दिन की पूरी PDF निकालें">Export / Print Full Day PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Jump Historical Date Buttons -->
+        <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-500" data-en="Quick Jump Dates:" data-hi="तुरंत तारीख चुनें:">Quick Jump Dates:</span>
+          <button onclick="setReportPresetDate('TODAY')" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold">
+            Today (30 Nov 2026)
+          </button>
+          <button onclick="setReportPresetDate('YESTERDAY')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700 border border-stone-200 text-xs font-semibold">
+            Yesterday (29 Nov 2026)
+          </button>
+          <button onclick="setReportPresetDate('20_DAYS_AGO')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold">
+            20 Days Ago (10 Nov 2026)
+          </button>
+          <button onclick="setReportPresetDate('2_YEARS_AGO')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700 border border-stone-200 text-xs font-semibold">
+            2 Years Ago (20 Nov 2024)
+          </button>
+          <button onclick="setReportPresetDate('6_YEARS_AGO')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold">
+            6 Years Ago (30 Nov 2020)
+          </button>
+        </div>
+      </div>
+
+      <!-- PRINTABLE A4 REPORT DOCUMENT -->
+      <div id="printable-report-area" class="print-container bg-white p-5 sm:p-8 rounded-2xl border border-stone-200 shadow-sm">
+        
+        <!-- Formal Branded Letterhead for PDF -->
+        <div class="border-b-2 border-slate-900 pb-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 bg-slate-900 text-white text-xs font-extrabold rounded">HTC</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">HANUMAN TRADING COMPANY</h1>
+            </div>
+            <p class="text-xs font-bold text-slate-700 mt-0.5">हनुमान ट्रेडिंग कंपनी — होलसेल किराना एवं जनरल मर्चेंट्स</p>
+            <p class="text-xs text-slate-600 mt-0.5">Wholesale Dealers: Pure Ghee, Edible Oils, Spices (Mirch), Sugar, Jaggery, Pulses & Kirana | Main Mandi Yard</p>
+          </div>
+          <div class="sm:text-right bg-stone-100 px-4 py-2.5 rounded-xl border border-stone-300">
+            <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">DAILY CONSOLIDATED REPORT</div>
+            <div id="pdf-report-date-display" class="text-base font-extrabold text-emerald-900 mt-0.5">Date: 30 Nov 2026</div>
+            <div id="pdf-generated-time" class="text-[11px] text-slate-500">Generated on: 30 Nov 2026</div>
+          </div>
+        </div>
+
+        <!-- 4 Summary Metric Boxes -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 page-break-inside-avoid">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-900" data-en="Total Day Sales" data-hi="कुल दैनिक बिक्री">Total Day Sales</div>
+            <div id="rep-total-sales" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-1">₹0</div>
+            <div id="rep-total-bills" class="text-xs text-emerald-700 mt-0.5 font-medium">0 Bills</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold text-amber-900" data-en="Total Bulk Volume" data-hi="कुल बिका माल (नग)">Total Bulk Volume</div>
+            <div id="rep-total-units" class="text-xl sm:text-2xl font-extrabold text-amber-950 mt-1">0 Units</div>
+            <div class="text-xs text-amber-800 mt-0.5 font-medium">Tins, Bags & Cartons</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-100 border border-stone-200">
+            <div class="text-xs font-bold text-slate-700" data-en="Cash + UPI Collected" data-hi="नकद + UPI जमा">Cash + UPI Collected</div>
+            <div id="rep-total-received" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">₹0</div>
+            <div id="rep-cash-upi-split" class="text-xs text-slate-600 mt-0.5 font-medium">Cash: ₹0 | UPI: ₹0</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="text-xs font-bold text-rose-900" data-en="New Udhar (Credit)" data-hi="आज की नई उधारी">New Udhar (Credit)</div>
+            <div id="rep-total-credit" class="text-xl sm:text-2xl font-extrabold text-rose-950 mt-1">₹0</div>
+            <div class="text-xs text-rose-700 mt-0.5 font-medium">Added to Party Ledger</div>
+          </div>
+        </div>
+
+        <!-- Section 1: Category-Wise Totals -->
+        <div class="mb-6 page-break-inside-avoid">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-2.5 flex items-center gap-2">
+            <span>📊</span>
+            <span data-en="1. Category-Wise Sales Breakdown" data-hi="1. कैटेगरी-वाइज कुल बिक्री सारांश">1. Category-Wise Sales Breakdown</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-slate-800 border-b border-stone-300">
+                  <th class="py-2.5 px-3 font-bold">Category (कैटेगरी)</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Bulk Units Sold</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Total Value (₹)</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Share (%)</th>
+                </tr>
+              </thead>
+              <tbody id="rep-category-tbody" class="divide-y divide-stone-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 2: Consolidated Item-Wise Summary -->
+        <div class="mb-6 page-break-inside-avoid">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-2.5 flex items-center gap-2">
+            <span>📦</span>
+            <span data-en="2. Consolidated Item-Wise Summary (All Commodities Sold)" data-hi="2. दिन भर में बिके सभी आइटम्स का कुल टोटल">2. Consolidated Item-Wise Summary (All Commodities Sold)</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-slate-800 border-b border-stone-300">
+                  <th class="py-2 px-3 font-bold">#</th>
+                  <th class="py-2 px-3 font-bold">Commodity / Item Name</th>
+                  <th class="py-2 px-3 font-bold">Category</th>
+                  <th class="py-2 px-3 font-bold">Packing Unit</th>
+                  <th class="py-2 px-3 font-bold text-right">Total Qty</th>
+                  <th class="py-2 px-3 font-bold text-right">Avg Rate (₹)</th>
+                  <th class="py-2 px-3 font-bold text-right">Total Amount (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="rep-items-tbody" class="divide-y divide-stone-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 3: Complete Bill-by-Bill Register -->
+        <div class="page-break-inside-avoid">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-2.5 flex items-center gap-2">
+            <span>🧾</span>
+            <span data-en="3. Complete Bill-by-Bill Register" data-hi="3. इस दिन के सभी बिलों का रजिस्टर">3. Complete Bill-by-Bill Register</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-slate-800 border-b border-stone-300">
+                  <th class="py-2 px-3 font-bold">Bill No.</th>
+                  <th class="py-2 px-3 font-bold">Party / Customer</th>
+                  <th class="py-2 px-3 font-bold">Items & Rates</th>
+                  <th class="py-2 px-3 font-bold text-right">Units</th>
+                  <th class="py-2 px-3 font-bold text-right">Bill Total (₹)</th>
+                  <th class="py-2 px-3 font-bold text-right">Paid (₹)</th>
+                  <th class="py-2 px-3 font-bold text-right">Due (₹)</th>
+                  <th class="no-print py-2 px-3 font-bold text-center">PDF</th>
+                </tr>
+              </thead>
+              <tbody id="rep-bills-tbody" class="divide-y divide-stone-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Authorized Signatory Footer -->
+        <div class="mt-8 pt-4 border-t border-stone-300 flex justify-between text-xs text-slate-500">
+          <span>Computer-generated Daily Summary — Hanuman Trading Company</span>
+          <span class="font-bold text-slate-800">Authorized Signatory / Stamp (हनुमान ट्रेडिंग कंपनी)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: DAILY RATE BOARD & INVENTORY STOCK                           -->
+    <!-- =================================================================== -->
+    <section id="view-rateboard" class="hidden flex-col gap-5">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900" data-en="Daily Market Rate Board & Bulk Stock" data-hi="दैनिक मंडी भाव बोर्ड एवं स्टॉक प्रबंधन">
+            Daily Market Rate Board & Bulk Stock
+          </h2>
+          <p class="text-xs text-slate-500" data-en="Update Today's Market Rate anytime as prices fluctuate, or leave blank to enter custom rates per bill" data-hi="बाज़ार भाव ऊपर-नीचे होने पर कभी भी आज का भाव अपडेट करें या खाली रखें">
+            Update Today's Market Rate anytime as prices fluctuate, or leave blank to enter custom rates per bill
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="clearAllDailyRates()" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs">
+            Clear All Rates (Blank Mode)
+          </button>
+          <button onclick="openAddItemModal()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+            <span>➕</span>
+            <span data-en="Add New Commodity" data-hi="नया आइटम जोड़ें">Add New Commodity</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <input type="text" id="inv-search" oninput="renderRateBoardTable()" placeholder="Search commodity in English or Hindi..." class="flex-1 px-4 py-2 rounded-xl border border-stone-300 bg-stone-50 text-sm" />
+        <select id="inv-category-filter" onchange="renderRateBoardTable()" class="px-4 py-2 rounded-xl border border-stone-300 bg-white text-sm font-bold text-slate-800">
+          <option value="ALL">All Categories</option>
+        </select>
+        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-900 cursor-pointer">
+          <input type="checkbox" id="inv-low-stock-only" onchange="renderRateBoardTable()" class="rounded text-rose-600" />
+          <span data-en="Low Stock Only (≤ 15)" data-hi="केवल कम स्टॉक (≤ 15)">Low Stock Only (≤ 15)</span>
+        </label>
+      </div>
+
+      <!-- Rate & Stock Table -->
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-stone-100 text-slate-800 border-b border-stone-200">
+                <th class="py-3 px-4 font-bold">Item & Photo</th>
+                <th class="py-3 px-4 font-bold">Category</th>
+                <th class="py-3 px-4 font-bold">Bulk Unit</th>
+                <th class="py-3 px-4 font-bold text-right">Today's Rate (₹ Editable)</th>
+                <th class="py-3 px-4 font-bold text-right">Stock Available</th>
+                <th class="py-3 px-4 font-bold text-center">Quick Restock</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody" class="divide-y divide-stone-100">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: PARTY KHATA / UDHAR LEDGER                                   -->
+    <!-- =================================================================== -->
+    <section id="view-khata" class="hidden flex-col gap-5">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900" data-en="Party Khata & Udhar Ledger" data-hi="पार्टी खाता एवं उधारी रजिस्टर">
+            Party Khata & Udhar Ledger
+          </h2>
+          <p class="text-xs text-slate-500" data-en="Track total wholesale billing, payments received, and pending credit balances for every retailer & halwai" data-hi="सभी रिटेलर, हलवाई और व्यापारियों की कुल खरीद, जमा व बकाया राशि का हिसाब">
+            Track total wholesale billing, payments received, and pending credit balances for every retailer & halwai
+          </p>
+        </div>
+        <button onclick="openNewPartyModal()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 self-start sm:self-auto">
+          <span>➕</span>
+          <span data-en="Add New Party" data-hi="नई पार्टी जोड़ें">Add New Party</span>
+        </button>
+      </div>
+
+      <div id="khata-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Party cards injected via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ADD NEW PARTY                                                -->
+  <!-- ===================================================================== -->
+  <div id="modal-new-party" class="no-print fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-stone-200">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+        <h3 class="text-base font-extrabold text-slate-900">➕ Add New Customer / Party</h3>
+        <button onclick="closeModal('modal-new-party')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Business / Party Name *</label>
+          <input type="text" id="new-party-name" placeholder="e.g., Mahadev Kirana Store" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number</label>
+          <input type="text" id="new-party-phone" placeholder="e.g., 98291-45678" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">City / Market</label>
+          <input type="text" id="new-party-city" placeholder="e.g., Jodhpur / Osian / Phalodi" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Opening Udhar Balance (₹)</label>
+          <input type="number" id="new-party-opening" value="0" min="0" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeModal('modal-new-party')" class="px-4 py-2 rounded-xl bg-stone-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="saveNewParty()" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Save Party</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD NEW COMMODITY                                            -->
+  <!-- ===================================================================== -->
+  <div id="modal-new-item" class="no-print fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-stone-200">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+        <h3 class="text-base font-extrabold text-slate-900">📦 Add New Wholesale Commodity</h3>
+        <button onclick="closeModal('modal-new-item')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+          <select id="new-item-category" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Item Name (English) *</label>
+          <input type="text" id="new-item-en" placeholder="e.g., A2 Gir Cow Desi Ghee" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Item Name (Hindi)</label>
+          <input type="text" id="new-item-hi" placeholder="उदा. ए2 गिर गाय का देसी घी" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Bulk Packing Unit *</label>
+          <input type="text" id="new-item-unit" placeholder="e.g., Tin (15 Kg) or Bag (50 Kg)" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Today's Rate (₹ Optional)</label>
+            <input type="number" id="new-item-rate" placeholder="Leave blank if variable" min="0" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Opening Stock (Units)</label>
+            <input type="number" id="new-item-stock" value="40" min="0" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeModal('modal-new-item')" class="px-4 py-2 rounded-xl bg-stone-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="saveNewItem()" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Add Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: RECEIVE UDHAR PAYMENT                                        -->
+  <!-- ===================================================================== -->
+  <div id="modal-receive-payment" class="no-print fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-stone-200">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+        <h3 class="text-base font-extrabold text-slate-900">💰 Receive Udhar Payment</h3>
+        <button onclick="closeModal('modal-receive-payment')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <input type="hidden" id="pay-party-id" />
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 mb-3">
+        <div id="pay-party-title" class="font-bold text-slate-900 text-sm">Party Name</div>
+        <div id="pay-party-due-label" class="text-xs font-bold text-rose-700 mt-0.5">Pending Balance: ₹0</div>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Amount Received (₹) *</label>
+          <input type="number" id="pay-amount-input" min="1" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-base font-extrabold text-emerald-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Payment Mode</label>
+          <select id="pay-mode-input" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+            <option value="CASH">Cash (नकद)</option>
+            <option value="UPI">UPI / Bank Transfer</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeModal('modal-receive-payment')" class="px-4 py-2 rounded-xl bg-stone-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="confirmReceivePayment()" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Record Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. REALISTIC PHOTO-STYLE SVG PRODUCT ILLUSTRATION GENERATOR
+    // -----------------------------------------------------------------------
+    function getProductPhotoSVG(visualType, badgeText = '') {
+      const svgs = {
+        GHEE_COW: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-amber-300/80 shrink-0">
+            <defs>
+              <linearGradient id="gheeCowGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FEF3C7"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+              <linearGradient id="tinGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#D97706"/>
+                <stop offset="50%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+            </defs>
+            <rect width="80" height="80" fill="url(#gheeCowGrad)"/>
+            <rect x="20" y="18" width="40" height="48" rx="4" fill="url(#tinGold)" stroke="#78350F" stroke-width="1.5"/>
+            <rect x="24" y="13" width="32" height="5" rx="2" fill="#92400E"/>
+            <rect x="23" y="28" width="34" height="24" rx="2" fill="#FFFBEB"/>
+            <circle cx="40" cy="36" r="5" fill="#D97706"/>
+            <text x="40" y="48" font-size="6.5" font-weight="800" text-anchor="middle" fill="#78350F">COW GHEE</text>
+            <text x="40" y="61" font-size="5.5" font-weight="700" text-anchor="middle" fill="#FFFBEB">PURE 15KG</text>
+          </svg>`,
+        GHEE_BUFFALO: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-slate-300 shrink-0">
+            <defs>
+              <linearGradient id="gheeBufBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F1F5F9"/>
+                <stop offset="100%" stop-color="#CBD5E1"/>
+              </linearGradient>
+              <linearGradient id="tinSilver" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#64748B"/>
+                <stop offset="50%" stop-color="#E2E8F0"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+            </defs>
+            <rect width="80" height="80" fill="url(#gheeBufBg)"/>
+            <rect x="20" y="18" width="40" height="48" rx="4" fill="url(#tinSilver)" stroke="#334155" stroke-width="1.5"/>
+            <rect x="24" y="13" width="32" height="5" rx="2" fill="#1E293B"/>
+            <rect x="23" y="28" width="34" height="24" rx="2" fill="#FFFFFF"/>
+            <circle cx="40" cy="36" r="5" fill="#0F766E"/>
+            <text x="40" y="48" font-size="6" font-weight="800" text-anchor="middle" fill="#0F172A">BUFFALO GHEE</text>
+            <text x="40" y="61" font-size="5.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">DANEDAR</text>
+          </svg>`,
+        GHEE_BILONA: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-amber-400 shrink-0">
+            <rect width="80" height="80" fill="#FFFBEB"/>
+            <path d="M26 24 C22 36, 22 54, 28 64 L52 64 C58 54, 58 36, 54 24 Z" fill="#B45309" stroke="#78350F" stroke-width="1.5"/>
+            <ellipse cx="40" cy="24" rx="14" ry="4" fill="#FDE68A" stroke="#78350F" stroke-width="1.2"/>
+            <line x1="40" y1="10" x2="40" y2="30" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+            <rect x="27" y="38" width="26" height="14" rx="2" fill="#FEF3C7"/>
+            <text x="40" y="47" font-size="6" font-weight="800" text-anchor="middle" fill="#78350F">A2 BILONA</text>
+          </svg>`,
+        GHEE_VANASPATI: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-emerald-300 shrink-0">
+            <rect width="80" height="80" fill="#ECFDF5"/>
+            <rect x="20" y="18" width="40" height="48" rx="4" fill="#059669" stroke="#065F46" stroke-width="1.5"/>
+            <rect x="23" y="28" width="34" height="22" rx="2" fill="#FEF08A"/>
+            <text x="40" y="40" font-size="6.2" font-weight="800" text-anchor="middle" fill="#065F46">VANASPATI</text>
+            <text x="40" y="47" font-size="5.5" font-weight="700" text-anchor="middle" fill="#065F46">DALDA TIN</text>
+          </svg>`,
+        OIL_MUSTARD: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-yellow-400 shrink-0">
+            <rect width="80" height="80" fill="#FEF9C3"/>
+            <rect x="21" y="17" width="38" height="49" rx="4" fill="#EAB308" stroke="#854D0E" stroke-width="1.5"/>
+            <rect x="27" y="12" width="10" height="5" rx="1.5" fill="#A16207"/>
+            <rect x="24" y="28" width="32" height="24" rx="2" fill="#FFFFFF"/>
+            <circle cx="40" cy="36" r="5" fill="#CA8A04"/>
+            <text x="40" y="48" font-size="6" font-weight="800" text-anchor="middle" fill="#713F12">MUSTARD OIL</text>
+            <text x="40" y="61" font-size="5.5" font-weight="700" text-anchor="middle" fill="#FEF9C3">KACHI GHANI</text>
+          </svg>`,
+        OIL_REFINED: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-sky-300 shrink-0">
+            <rect width="80" height="80" fill="#E0F2FE"/>
+            <rect x="21" y="17" width="38" height="49" rx="4" fill="#0284C7" stroke="#075985" stroke-width="1.5"/>
+            <rect x="27" y="12" width="10" height="5" rx="1.5" fill="#0369A1"/>
+            <rect x="24" y="28" width="32" height="24" rx="2" fill="#FFFBEB"/>
+            <path d="M40 31 C44 37, 44 41, 40 41 C36 41, 36 37, 40 31 Z" fill="#F59E0B"/>
+            <text x="40" y="49" font-size="6" font-weight="800" text-anchor="middle" fill="#0C4A6E">${badgeText || 'REFINED OIL'}</text>
+          </svg>`,
+        SPICE_MIRCH: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-rose-300 shrink-0">
+            <rect width="80" height="80" fill="#FFE4E6"/>
+            <path d="M20 26 Q40 20 60 26 L63 64 Q40 68 17 64 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.5"/>
+            <path d="M26 24 Q40 14 54 24" fill="none" stroke="#991B1B" stroke-width="2.5"/>
+            <ellipse cx="40" cy="44" rx="14" ry="9" fill="#FEF2F2"/>
+            <text x="40" y="46" font-size="6.5" font-weight="800" text-anchor="middle" fill="#991B1B">RED MIRCH</text>
+          </svg>`,
+        SPICE_HALDI_JEERA: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-amber-300 shrink-0">
+            <rect width="80" height="80" fill="#FEF3C7"/>
+            <path d="M20 26 Q40 20 60 26 L63 64 Q40 68 17 64 Z" fill="#D97706" stroke="#92400E" stroke-width="1.5"/>
+            <ellipse cx="40" cy="44" rx="15" ry="9" fill="#FFFBEB"/>
+            <text x="40" y="46" font-size="6.2" font-weight="800" text-anchor="middle" fill="#78350F">${badgeText || 'SPICES'}</text>
+          </svg>`,
+        SUGAR_GUR: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-stone-300 shrink-0">
+            <rect width="80" height="80" fill="#F5F5F4"/>
+            <rect x="18" y="20" width="44" height="46" rx="6" fill="#E7E5E4" stroke="#78716C" stroke-width="1.5"/>
+            <line x1="18" y1="28" x2="62" y2="28" stroke="#A8A29E" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="23" y="35" width="34" height="18" rx="3" fill="#FFFFFF"/>
+            <text x="40" y="46" font-size="6.5" font-weight="800" text-anchor="middle" fill="#44403C">${badgeText || 'SUGAR / GUR'}</text>
+          </svg>`,
+        GRAIN_PULSES: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-orange-300 shrink-0">
+            <rect width="80" height="80" fill="#FFEDD5"/>
+            <path d="M19 24 Q40 18 61 24 L64 65 Q40 69 16 65 Z" fill="#EA580C" stroke="#9A3412" stroke-width="1.5"/>
+            <rect x="23" y="36" width="34" height="17" rx="3" fill="#FFF7ED"/>
+            <text x="40" y="47" font-size="6.2" font-weight="800" text-anchor="middle" fill="#9A3412">${badgeText || 'DAL / GRAIN'}</text>
+          </svg>`,
+        KIRANA_PACK: `
+          <svg viewBox="0 0 80 80" class="w-16 h-16 rounded-xl shadow-sm border border-teal-300 shrink-0">
+            <rect width="80" height="80" fill="#CCFBF1"/>
+            <rect x="18" y="22" width="44" height="42" rx="4" fill="#0F766E" stroke="#115E59" stroke-width="1.5"/>
+            <line x1="18" y1="32" x2="62" y2="32" stroke="#5EEAD4" stroke-width="1.5"/>
+            <rect x="23" y="38" width="34" height="16" rx="2" fill="#F0FDFA"/>
+            <text x="40" y="48" font-size="6.2" font-weight="800" text-anchor="middle" fill="#115E59">${badgeText || 'KIRANA'}</text>
+          </svg>`
+      };
+      return svgs[visualType] || svgs.KIRANA_PACK;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. CATEGORIES & COMPREHENSIVE 52-ITEM CATALOG (WITH FLEXIBLE RATES)
+    // -----------------------------------------------------------------------
+    const CATEGORIES = [
+      { id: 'ALL', en: 'All Items', hi: 'सभी आइटम', icon: '🏪' },
+      { id: 'GHEE_ALL', en: 'All Ghee Types', hi: 'सभी प्रकार के घी', icon: '🧈' },
+      { id: 'EDIBLE_OILS', en: 'Edible Oils', hi: 'खाद्य तेल', icon: '🛢️' },
+      { id: 'SPICES_DRY', en: 'Spices (Mirch) & Dry Fruits', hi: 'मिर्च-मसाले व मेवे', icon: '🌶️' },
+      { id: 'SUGAR_GUR', en: 'Sugar, Jaggery & Patasa', hi: 'शक्कर, गुड़ व पतासा', icon: '🍯' },
+      { id: 'GRAINS_PULSES', en: 'Grains, Pulses & Flours', hi: 'अनाज, दालें व आटा', icon: '🌾' },
+      { id: 'FMCG_KIRANA', en: 'General Kirana & FMCG', hi: 'दैनिक किराना व पैकेज्ड', icon: '📦' }
+    ];
+
+    const INITIAL_ITEMS = [
+      // 1. ALL GHEE TYPES (सभी प्रकार के घी)
+      { id: 101, category: 'GHEE_ALL', visual: 'GHEE_COW', badge: 'COW GHEE', en: 'Pure Desi Cow Ghee Tin', hi: 'शुद्ध देसी गाय का घी टीन', unit: 'Tin (15 Kg)', rate: 8450, stock: 34 },
+      { id: 102, category: 'GHEE_ALL', visual: 'GHEE_COW', badge: '1L JAR BOX', en: 'Desi Cow Ghee 1L Jar Carton', hi: 'देसी गाय घी 1L जार कार्टन', unit: 'Carton (12x1L)', rate: 6950, stock: 42 },
+      { id: 103, category: 'GHEE_ALL', visual: 'GHEE_BUFFALO', badge: 'BUFFALO', en: 'Pure Buffalo Danedar Ghee Tin', hi: 'शुद्ध भैंस का दानेदार घी टीन', unit: 'Tin (15 Kg)', rate: 8100, stock: 29 },
+      { id: 104, category: 'GHEE_ALL', visual: 'GHEE_BILONA', badge: 'A2 BILONA', en: 'Vedic A2 Bilona Cow Ghee Tin', hi: 'वैदिक A2 बिलोना गाय घी', unit: 'Tin (5 Litre)', rate: 4600, stock: 18 },
+      { id: 105, category: 'GHEE_ALL', visual: 'GHEE_VANASPATI', badge: 'VANASPATI', en: 'Vanaspati / Dalda Ghee Tin', hi: 'वनस्पति / डालडा घी टीन', unit: 'Tin (15 Kg)', rate: 1860, stock: 65 },
+      { id: 106, category: 'GHEE_ALL', visual: 'GHEE_COW', badge: '500ML PACK', en: 'Desi Ghee 500ml Pouch Carton', hi: 'देसी घी 500ml पाउच पेटी', unit: 'Carton (24x500ml)', rate: 6850, stock: 30 },
+
+      // 2. EDIBLE OILS (खाद्य तेल)
+      { id: 201, category: 'EDIBLE_OILS', visual: 'OIL_MUSTARD', badge: 'MUSTARD', en: 'Kachi Ghani Mustard Oil Tin', hi: 'कच्ची घानी सरसों तेल टीन', unit: 'Tin (15 Litre)', rate: 2180, stock: 95 },
+      { id: 202, category: 'EDIBLE_OILS', visual: 'OIL_REFINED', badge: 'SOYABEAN', en: 'Refined Soyabean Oil Tin', hi: 'सोयाबीन रिफाइंड तेल टीन', unit: 'Tin (15 Litre)', rate: 1890, stock: 130 },
+      { id: 203, category: 'EDIBLE_OILS', visual: 'OIL_REFINED', badge: 'GROUNDNUT', en: 'Filtered Groundnut (Peanut) Oil', hi: 'मूंगफली फिल्टर तेल टीन', unit: 'Tin (15 Kg)', rate: 2540, stock: 64 },
+      { id: 204, category: 'EDIBLE_OILS', visual: 'OIL_MUSTARD', badge: 'PALMOLEIN', en: 'Palmolein Oil Tin (Halwai Grade)', hi: 'पामोलिन तेल टीन (हलवाई स्पेशल)', unit: 'Tin (15 Kg)', rate: 1620, stock: 115 },
+      { id: 205, category: 'EDIBLE_OILS', visual: 'OIL_REFINED', badge: 'SUNFLOWER', en: 'Refined Sunflower Oil Tin', hi: 'सूरजमुखी रिफाइंड तेल टीन', unit: 'Tin (15 Litre)', rate: 1960, stock: 50 },
+      { id: 206, category: 'EDIBLE_OILS', visual: 'OIL_MUSTARD', badge: 'SESAME OIL', en: 'Pure Sesame (Til) Oil Tin', hi: 'शुद्ध तिल का तेल टीन', unit: 'Tin (15 Litre)', rate: 3150, stock: 24 },
+      { id: 207, category: 'EDIBLE_OILS', visual: 'OIL_REFINED', badge: '1L POUCH', en: 'Soyabean Oil 1L Pouch Carton', hi: 'सोयाबीन तेल 1L पाउच पेटी', unit: 'Carton (12x1L)', rate: 1540, stock: 80 },
+      { id: 208, category: 'EDIBLE_OILS', visual: 'OIL_MUSTARD', badge: '1L BOTTLE', en: 'Mustard Oil 1L Bottle Carton', hi: 'सरसों तेल 1L बोतल कार्टन', unit: 'Carton (12x1L)', rate: 1790, stock: 60 },
+
+      // 3. SPICES (MIRCH) & DRY FRUITS (मिर्च-मसाले व सूखे मेवे)
+      { id: 301, category: 'SPICES_DRY', visual: 'SPICE_MIRCH', badge: 'MIRCH PWD', en: 'Mathania / Guntur Red Mirch Powder', hi: 'मथानिया / गुंटूर लाल मिर्च पाउडर', unit: 'Katta (25 Kg)', rate: 5250, stock: 54 },
+      { id: 302, category: 'SPICES_DRY', visual: 'SPICE_MIRCH', badge: 'WHOLE MIRCH', en: 'Whole Stemless Red Chili (Sabut Mirch)', hi: 'साबुत डंठल रहित लाल मिर्च बोरी', unit: 'Bag (25 Kg)', rate: 4850, stock: 38 },
+      { id: 303, category: 'SPICES_DRY', visual: 'SPICE_MIRCH', badge: 'KASHMIRI', en: 'Kashmiri Deggi Mirch Powder Bag', hi: 'कश्मीरी देगी मिर्च पाउडर कट्टा', unit: 'Katta (25 Kg)', rate: 6400, stock: 28 },
+      { id: 304, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'HALDI PWD', en: 'Salem Turmeric (Haldi) Powder', hi: 'सेलम हल्दी पाउडर कट्टा', unit: 'Katta (25 Kg)', rate: 4125, stock: 48 },
+      { id: 305, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'UNJHA JEERA', en: 'Unjha Bold Jeera (Cumin Seeds)', hi: 'ऊँझा बेस्ट साबुत जीरा बोरी', unit: 'Bag (30 Kg)', rate: 7950, stock: 32 },
+      { id: 306, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'DHANIYA', en: 'Green Coriander (Dhaniya) Powder', hi: 'हरा धनिया पाउडर कट्टा', unit: 'Katta (25 Kg)', rate: 2875, stock: 46 },
+      { id: 307, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'WHOLE DHANIYA', en: 'Whole Coriander Seeds (Sabut Dhaniya)', hi: 'साबुत धनिया (स्कूटर ग्रेड)', unit: 'Bag (30 Kg)', rate: 3150, stock: 40 },
+      { id: 308, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'SAUNF', en: 'Green Fennel Seeds (Moti Saunf)', hi: 'हरी मोटी सौंफ कट्टा', unit: 'Katta (30 Kg)', rate: 4650, stock: 30 },
+      { id: 309, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'KHOPRA', en: 'Dry Coconut Whole (Khopra Gola)', hi: 'खोपरा गोला (सूखा नारियल) बोरी', unit: 'Bag (25 Kg)', rate: 4375, stock: 35 },
+      { id: 310, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'CASHEW W320', en: 'Whole Cashew W-320 Tin (Kaju)', hi: 'काजू साबुत W-320 टीन', unit: 'Tin (10 Kg)', rate: 7600, stock: 24 },
+      { id: 311, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'ALMONDS', en: 'California Almonds (Badam Giri)', hi: 'कैलिफोर्निया बादाम गिरी कट्टा', unit: 'Katta (25 Kg)', rate: 16250, stock: 16 },
+      { id: 312, category: 'SPICES_DRY', visual: 'SPICE_HALDI_JEERA', badge: 'RAISINS', en: 'Golden Nashik Raisins (Kishmish)', hi: 'सुनहरी किशमिश पेटी', unit: 'Box (10 Kg)', rate: 2450, stock: 40 },
+
+      // 4. SUGAR, JAGGERY & PATASA (शक्कर, गुड़ व पतासा)
+      { id: 401, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'M-30 SUGAR', en: 'White Bold Sugar M-30 Grade', hi: 'सफेद मोटी शक्कर (M-30 ग्रेड)', unit: 'Bag (50 Kg)', rate: 2040, stock: 185 },
+      { id: 402, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'S-30 SUGAR', en: 'Fine White Sugar S-30 Grade', hi: 'बारीक शक्कर (S-30 ग्रेड)', unit: 'Bag (50 Kg)', rate: 2010, stock: 140 },
+      { id: 403, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'DESI KHAND', en: 'Sulphur-Free Desi Khand Bag', hi: 'देसी खांड (सल्फर रहित) बोरी', unit: 'Bag (50 Kg)', rate: 2350, stock: 52 },
+      { id: 404, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'BOORA', en: 'Fine Mithai Boora Sugar Katta', hi: 'बूरा शक्कर (मिठाई हेतु) कट्टा', unit: 'Katta (30 Kg)', rate: 1380, stock: 65 },
+      { id: 405, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'KOLHAPURI GUR', en: 'Kolhapuri Yellow Jaggery (Gud) Box', hi: 'कोल्हापुरी गुड़ भेली पेटी', unit: 'Box (30 Kg)', rate: 1320, stock: 95 },
+      { id: 406, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'DESI GUR', en: 'Desi Gur Laddu (Chai / Raskat)', hi: 'देसी गुड़ लड्डू कट्टा', unit: 'Katta (40 Kg)', rate: 1640, stock: 88 },
+      { id: 407, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'GUR POWDER', en: 'Organic Jaggery Powder (Shakkar)', hi: 'ऑर्गेनिक गुड़ पाउडर कट्टा', unit: 'Katta (30 Kg)', rate: 1470, stock: 44 },
+      { id: 408, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'PATASA', en: 'White Sugar Patasa / Batasha Bag', hi: 'सफेद पतासा / बताशा बोरी', unit: 'Bag (20 Kg)', rate: 1160, stock: 75 },
+      { id: 409, category: 'SUGAR_GUR', visual: 'SUGAR_GUR', badge: 'MISHRI', en: 'Dhaga Mishri / Cutting Mishri', hi: 'धागा मिश्री कट्टा', unit: 'Katta (25 Kg)', rate: 1550, stock: 36 },
+
+      // 5. GRAINS, PULSES & FLOURS (अनाज, दालें व आटा)
+      { id: 501, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'BASMATI RICE', en: 'Basmati Dubar Steam Rice Katta', hi: 'बासमती दुबार चावल कट्टा', unit: 'Katta (30 Kg)', rate: 2340, stock: 68 },
+      { id: 502, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'PARMAL RICE', en: 'Parmal Sella Hotel Rice Bag', hi: 'परमल / सेला चावल बोरी', unit: 'Bag (50 Kg)', rate: 2150, stock: 110 },
+      { id: 503, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'WHEAT', en: 'Sharbati Clean Wheat Bag', hi: 'शरबती साफ़ गेहूँ बोरी', unit: 'Bag (50 Kg)', rate: 1580, stock: 130 },
+      { id: 504, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'BESAN', en: 'Fine Chana Dal Besan Katta', hi: 'राजधानी / मोती चना बेसन कट्टा', unit: 'Katta (35 Kg)', rate: 2730, stock: 72 },
+      { id: 505, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'MAIDA', en: 'Super Fine Bakery Maida Bag', hi: 'सुपर फाइन मैदा बोरी', unit: 'Bag (50 Kg)', rate: 1750, stock: 60 },
+      { id: 506, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'CHANA DAL', en: 'Polished Chana Dal Bag', hi: 'चना दाल (पॉलिश ग्रेड) बोरी', unit: 'Bag (50 Kg)', rate: 3850, stock: 82 },
+      { id: 507, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'MOONG DAL', en: 'Washed Moong Mogar Dal Bag', hi: 'मूंग मोगर दाल (धुली) बोरी', unit: 'Bag (50 Kg)', rate: 4950, stock: 66 },
+      { id: 508, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'TOOR DAL', en: 'Arhar / Toor Dal Fatka Bag', hi: 'तुअर / अरहर दाल बोरी', unit: 'Bag (50 Kg)', rate: 6250, stock: 58 },
+      { id: 509, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'URAD DAL', en: 'White Urad Mogar Dal Bag', hi: 'उड़द मोगर दाल (सफेद) बोरी', unit: 'Bag (50 Kg)', rate: 5400, stock: 49 },
+      { id: 510, category: 'GRAINS_PULSES', visual: 'GRAIN_PULSES', badge: 'KABULI CHANA', en: 'Bold Dollar Kabuli Chana Bag', hi: 'काबुली चना (डॉलर चना) बोरी', unit: 'Bag (50 Kg)', rate: 5800, stock: 41 },
+
+      // 6. GENERAL KIRANA & PACKAGED FMCG
+      { id: 601, category: 'FMCG_KIRANA', visual: 'KIRANA_PACK', badge: 'ASSAM TEA', en: 'Assam CTC Danedar Tea Patti', hi: 'असम दानेदार चाय पत्ती बोरी', unit: 'Bag (25 Kg)', rate: 5750, stock: 45 },
+      { id: 602, category: 'FMCG_KIRANA', visual: 'KIRANA_PACK', badge: 'SALT BAG', en: 'Iodized Salt (50x1Kg) Bale', hi: 'आयोडीन नमक (50x1kg) बोरी', unit: 'Bag (50 Kg)', rate: 780, stock: 160 },
+      { id: 603, category: 'FMCG_KIRANA', visual: 'KIRANA_PACK', badge: 'DETERGENT', en: 'Washing Detergent Powder Bag', hi: 'डिटर्जेंट वॉशिंग पाउडर बोरी', unit: 'Bag (30 Kg)', rate: 1440, stock: 85 },
+      { id: 604, category: 'FMCG_KIRANA', visual: 'KIRANA_PACK', badge: 'SOAP CARTON', en: 'Laundry Soap Bar Carton (60 Pcs)', hi: 'कपड़े धोने का साबुन पेटी', unit: 'Carton (60 Pcs)', rate: 1140, stock: 74 },
+      { id: 605, category: 'FMCG_KIRANA', visual: 'KIRANA_PACK', badge: 'INDORI POHA', en: 'Indori Thick Poha Katta', hi: 'इंदौरी मोटा पोहा कट्टा', unit: 'Katta (30 Kg)', rate: 1380, stock: 77 },
+      { id: 606, category: 'FMCG_KIRANA', visual: 'KIRANA_PACK', badge: 'SABUDANA', en: 'Varalaxmi Moti Sabudana Bag', hi: 'मोती साबूदाना बोरी', unit: 'Bag (50 Kg)', rate: 3350, stock: 42 },
+      { id: 607, category: 'FMCG_KIRANA', visual: 'KIRANA_PACK', badge: 'PAPAD', en: 'Bikaneri Moong-Urad Papad Bundle', hi: 'बीकानेरी पापड़ बंडल', unit: 'Bundle (20 Pkts)', rate: 1760, stock: 49 }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. SAMPLE PARTIES & MULTI-YEAR HISTORICAL BILLS (TODAY, 20D AGO, 6Y AGO)
+    // -----------------------------------------------------------------------
+    const INITIAL_PARTIES = [
+      { id: 'P1', name: 'Mahadev Kirana & General Store', phone: '98291-11223', city: 'Osian', openingDue: 4500 },
+      { id: 'P2', name: 'Jodhpur Sweets & Namkeen (Halwai)', phone: '94141-55667', city: 'Jodhpur City', openingDue: 12000 },
+      { id: 'P3', name: 'Shri Ram Provision Store', phone: '97845-88990', city: 'Phalodi', openingDue: 0 },
+      { id: 'P4', name: 'Balaji Caterers & Bhojnalaya', phone: '99280-33445', city: 'Bilara', openingDue: 8200 },
+      { id: 'P5', name: 'Marwar Retail Mart', phone: '96360-77889', city: 'Pipar City', openingDue: 3000 },
+      { id: 'P6', name: 'Walk-in Mandi Counter Cash', phone: '-', city: 'Mandi Counter', openingDue: 0 }
+    ];
+
+    const INITIAL_BILLS = [
+      // TODAY: 2026-11-30
+      {
+        billNo: 'HTC-261130-01',
+        date: '2026-11-30',
+        type: 'INVOICE',
+        partyId: 'P2',
+        partyName: 'Jodhpur Sweets & Namkeen (Halwai)',
+        items: [
+          { itemId: 101, name: 'Pure Desi Cow Ghee Tin', category: 'GHEE_ALL', unit: 'Tin (15 Kg)', qty: 4, rate: 8450, total: 33800 },
+          { itemId: 401, name: 'White Bold Sugar M-30 Grade', category: 'SUGAR_GUR', unit: 'Bag (50 Kg)', qty: 10, rate: 2040, total: 20400 },
+          { itemId: 408, name: 'White Sugar Patasa / Batasha Bag', category: 'SUGAR_GUR', unit: 'Bag (20 Kg)', qty: 5, rate: 1160, total: 5800 },
+          { itemId: 504, name: 'Fine Chana Dal Besan Katta', category: 'GRAINS_PULSES', unit: 'Katta (35 Kg)', qty: 6, rate: 2730, total: 16380 }
+        ],
+        hammali: 350,
+        freight: 500,
+        discount: 430,
+        subtotal: 76380,
+        grandTotal: 76800,
+        paymentMode: 'PARTIAL',
+        paidAmount: 50000,
+        dueAmount: 26800
+      },
+      {
+        billNo: 'HTC-261130-02',
+        date: '2026-11-30',
+        type: 'INVOICE',
+        partyId: 'P1',
+        partyName: 'Mahadev Kirana & General Store',
+        items: [
+          { itemId: 201, name: 'Kachi Ghani Mustard Oil Tin', category: 'EDIBLE_OILS', unit: 'Tin (15 Litre)', qty: 12, rate: 2180, total: 26160 },
+          { itemId: 202, name: 'Refined Soyabean Oil Tin', category: 'EDIBLE_OILS', unit: 'Tin (15 Litre)', qty: 15, rate: 1890, total: 28350 },
+          { itemId: 301, name: 'Mathania / Guntur Red Mirch Powder', category: 'SPICES_DRY', unit: 'Katta (25 Kg)', qty: 3, rate: 5250, total: 15750 },
+          { itemId: 305, name: 'Unjha Bold Jeera (Cumin Seeds)', category: 'SPICES_DRY', unit: 'Bag (30 Kg)', qty: 2, rate: 7950, total: 15900 },
+          { itemId: 601, name: 'Assam CTC Danedar Tea Patti', category: 'FMCG_KIRANA', unit: 'Bag (25 Kg)', qty: 3, rate: 5750, total: 17250 }
+        ],
+        hammali: 450,
+        freight: 640,
+        discount: 500,
+        subtotal: 103410,
+        grandTotal: 104000,
+        paymentMode: 'UPI',
+        paidAmount: 104000,
+        dueAmount: 0
+      },
+
+      // YESTERDAY: 2026-11-29
+      {
+        billNo: 'HTC-261129-01',
+        date: '2026-11-29',
+        type: 'INVOICE',
+        partyId: 'P4',
+        partyName: 'Balaji Caterers & Bhojnalaya',
+        items: [
+          { itemId: 204, name: 'Palmolein Oil Tin (Halwai Grade)', category: 'EDIBLE_OILS', unit: 'Tin (15 Kg)', qty: 20, rate: 1620, total: 32400 },
+          { itemId: 502, name: 'Parmal Sella Hotel Rice Bag', category: 'GRAINS_PULSES', unit: 'Bag (50 Kg)', qty: 12, rate: 2150, total: 25800 },
+          { itemId: 301, name: 'Mathania / Guntur Red Mirch Powder', category: 'SPICES_DRY', unit: 'Katta (25 Kg)', qty: 4, rate: 5250, total: 21000 }
+        ],
+        hammali: 360,
+        freight: 440,
+        discount: 0,
+        subtotal: 79200,
+        grandTotal: 80000,
+        paymentMode: 'CREDIT',
+        paidAmount: 0,
+        dueAmount: 80000
+      },
+
+      // 20 DAYS AGO: 2026-11-10
+      {
+        billNo: 'HTC-261110-01',
+        date: '2026-11-10',
+        type: 'INVOICE',
+        partyId: 'P5',
+        partyName: 'Marwar Retail Mart',
+        items: [
+          { itemId: 201, name: 'Kachi Ghani Mustard Oil Tin', category: 'EDIBLE_OILS', unit: 'Tin (15 Litre)', qty: 18, rate: 2150, total: 38700 },
+          { itemId: 401, name: 'White Bold Sugar M-30 Grade', category: 'SUGAR_GUR', unit: 'Bag (50 Kg)', qty: 25, rate: 2020, total: 50500 },
+          { itemId: 405, name: 'Kolhapuri Yellow Jaggery (Gud) Box', category: 'SUGAR_GUR', unit: 'Box (30 Kg)', qty: 15, rate: 1300, total: 19500 },
+          { itemId: 408, name: 'White Sugar Patasa / Batasha Bag', category: 'SUGAR_GUR', unit: 'Bag (20 Kg)', qty: 10, rate: 1150, total: 11500 },
+          { itemId: 603, name: 'Washing Detergent Powder Bag', category: 'FMCG_KIRANA', unit: 'Bag (30 Kg)', qty: 12, rate: 1420, total: 17040 }
+        ],
+        hammali: 800,
+        freight: 960,
+        discount: 500,
+        subtotal: 137240,
+        grandTotal: 138500,
+        paymentMode: 'UPI',
+        paidAmount: 138500,
+        dueAmount: 0
+      },
+
+      // 2 YEARS AGO: 2024-11-20
+      {
+        billNo: 'HTC-241120-01',
+        date: '2024-11-20',
+        type: 'INVOICE',
+        partyId: 'P1',
+        partyName: 'Mahadev Kirana & General Store',
+        items: [
+          { itemId: 202, name: 'Refined Soyabean Oil Tin', category: 'EDIBLE_OILS', unit: 'Tin (15 Litre)', qty: 20, rate: 1750, total: 35000 },
+          { itemId: 401, name: 'White Bold Sugar M-30 Grade', category: 'SUGAR_GUR', unit: 'Bag (50 Kg)', qty: 15, rate: 1920, total: 28800 },
+          { itemId: 507, name: 'Washed Moong Mogar Dal Bag', category: 'GRAINS_PULSES', unit: 'Bag (50 Kg)', qty: 8, rate: 4600, total: 36800 }
+        ],
+        hammali: 430,
+        freight: 570,
+        discount: 600,
+        subtotal: 100600,
+        grandTotal: 101000,
+        paymentMode: 'CASH',
+        paidAmount: 101000,
+        dueAmount: 0
+      },
+
+      // 6 YEARS AGO: 2020-11-30
+      {
+        billNo: 'HTC-201130-01',
+        date: '2020-11-30',
+        type: 'INVOICE',
+        partyId: 'P3',
+        partyName: 'Shri Ram Provision Store',
+        items: [
+          { itemId: 103, name: 'Pure Buffalo Danedar Ghee Tin', category: 'GHEE_ALL', unit: 'Tin (15 Kg)', qty: 6, rate: 6200, total: 37200 },
+          { itemId: 201, name: 'Kachi Ghani Mustard Oil Tin', category: 'EDIBLE_OILS', unit: 'Tin (15 Litre)', qty: 15, rate: 1680, total: 25200 },
+          { itemId: 401, name: 'White Bold Sugar M-30 Grade', category: 'SUGAR_GUR', unit: 'Bag (50 Kg)', qty: 20, rate: 1720, total: 34400 },
+          { itemId: 301, name: 'Mathania / Guntur Red Mirch Powder', category: 'SPICES_DRY', unit: 'Katta (25 Kg)', qty: 5, rate: 3800, total: 19000 },
+          { itemId: 506, name: 'Polished Chana Dal Bag', category: 'GRAINS_PULSES', unit: 'Bag (50 Kg)', qty: 10, rate: 2850, total: 28500 }
+        ],
+        hammali: 550,
+        freight: 650,
+        discount: 500,
+        subtotal: 144300,
+        grandTotal: 145000,
+        paymentMode: 'CASH',
+        paidAmount: 145000,
+        dueAmount: 0
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. STATE PERSISTENCE (LOCALSTORAGE)
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'hanuman_trading_erp_v2';
+
+    let appState = {
+      lang: 'en', // Primary Language: English ('en'), Secondary: Hindi ('hi')
+      activeCategory: 'ALL',
+      billType: 'INVOICE',
+      items: [],
+      parties: [],
+      bills: [],
+      payments: [],
+      cart: []
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState.items = parsed.items && parsed.items.length ? parsed.items : [...INITIAL_ITEMS];
+          appState.parties = parsed.parties && parsed.parties.length ? parsed.parties : [...INITIAL_PARTIES];
+          appState.bills = parsed.bills && parsed.bills.length ? parsed.bills : [...INITIAL_BILLS];
+          appState.payments = parsed.payments || [];
+        } else {
+          appState.items = [...INITIAL_ITEMS];
+          appState.parties = [...INITIAL_PARTIES];
+          appState.bills = [...INITIAL_BILLS];
+          appState.payments = [];
+          saveState();
+        }
+      } catch (e) {
+        appState.items = [...INITIAL_ITEMS];
+        appState.parties = [...INITIAL_PARTIES];
+        appState.bills = [...INITIAL_BILLS];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          items: appState.items,
+          parties: appState.parties,
+          bills: appState.bills,
+          payments: appState.payments
+        }));
+      } catch (e) {
+        console.error('Storage save failed', e);
+      }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      loadState();
+      clearCart();
+      renderCategoryPills();
+      renderBillingCatalog();
+      renderDailyReport();
+      renderRateBoardTable();
+      renderKhataCards();
+      showToast(appState.lang === 'en' ? 'Demo data reset to default!' : 'डेमो डेटा रीसेट हो गया!', '🔄');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. FORMATTING & BILINGUAL ENGINE (EN PRIMARY / HI SECONDARY)
+    // -----------------------------------------------------------------------
+    function formatINR(num) {
+      return '₹' + Math.round(Number(num) || 0).toLocaleString('en-IN');
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '-';
+      const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      const y = parts[0];
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      return `${d} ${monthsEn[m] || parts[1]} ${y}`;
+    }
+
+    function getItemDisplayName(item) {
+      return appState.lang === 'en' ? item.en : item.hi;
+    }
+
+    function getItemSecondaryName(item) {
+      return appState.lang === 'en' ? item.hi : item.en;
+    }
+
+    function showToast(msg, icon = '✅') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnHi = document.getElementById('btn-lang-hi');
+
+      if (lang === 'en') {
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white shadow-sm transition';
+        btnHi.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
+      } else {
+        btnHi.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white shadow-sm transition';
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
+      }
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+
+      renderCategoryPills();
+      renderBillingCatalog();
+      renderCart();
+      renderDailyReport();
+      renderRateBoardTable();
+      renderKhataCards();
+
+      showToast(lang === 'en' ? 'Primary Language: English' : 'भाषा: हिंदी सक्रिय', '🌐');
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['billing', 'reports', 'rateboard', 'khata'];
+      tabs.forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          if (t !== 'billing') view.classList.add('flex');
+          btn.classList.remove('bg-stone-100', 'text-slate-700', 'hover:bg-stone-200');
+          btn.classList.add('bg-emerald-800', 'text-white', 'shadow-sm');
+        } else {
+          view.classList.add('hidden');
+          view.classList.remove('flex');
+          btn.classList.add('bg-stone-100', 'text-slate-700', 'hover:bg-stone-200');
+          btn.classList.remove('bg-emerald-800', 'text-white', 'shadow-sm');
+        }
+      });
+
+      if (tabName === 'reports') renderDailyReport();
+      if (tabName === 'rateboard') renderRateBoardTable();
+      if (tabName === 'khata') renderKhataCards();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. BILLING CATALOG WITH PHOTO TILES & DYNAMIC DAILY RATE SETTER
+    // -----------------------------------------------------------------------
+    function renderCategoryPills() {
+      const container = document.getElementById('billing-category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = appState.activeCategory === cat.id;
+        const label = appState.lang === 'en' ? cat.en : cat.hi;
+        return `
+          <button onclick="selectBillingCategory('${cat.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+              active
+                ? 'bg-emerald-800 text-white border-emerald-800 shadow-sm'
+                : 'bg-stone-50 text-slate-700 border-stone-200 hover:bg-amber-50 hover:border-amber-300'
+            }">
+            <span>${cat.icon}</span>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBillingCategory(catId) {
+      appState.activeCategory = catId;
+      renderCategoryPills();
+      renderBillingCatalog();
+    }
+
+    function updateItemTodayRate(itemId, newRateStr) {
+      const item = appState.items.find(i => i.id === itemId);
+      if (!item) return;
+      const val = parseFloat(newRateStr);
+      item.rate = isNaN(val) || val < 0 ? 0 : val;
+
+      // Also update if already in cart
+      const cartItem = appState.cart.find(c => c.itemId === itemId);
+      if (cartItem) {
+        cartItem.rate = item.rate;
+        cartItem.total = cartItem.qty * cartItem.rate;
+        renderCart();
+      }
+      saveState();
+      showToast(`${getItemDisplayName(item)} — Today's Rate updated to ${formatINR(item.rate)}`, '📈');
+    }
+
+    function renderBillingCatalog() {
+      const query = (document.getElementById('billing-search').value || '').toLowerCase().trim();
+      const filtered = appState.items.filter(item => {
+        const matchesCat = appState.activeCategory === 'ALL' || item.category === appState.activeCategory;
+        const matchesQuery = !query ||
+          item.en.toLowerCase().includes(query) ||
+          item.hi.toLowerCase().includes(query) ||
+          item.unit.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const catObj = CATEGORIES.find(c => c.id === appState.activeCategory);
+      document.getElementById('catalog-section-title').textContent =
+        `${catObj ? catObj.icon + ' ' + (appState.lang === 'en' ? catObj.en : catObj.hi) : 'All Commodities'}`;
+      document.getElementById('catalog-count-badge').textContent = `${filtered.length} ${appState.lang === 'en' ? 'Items' : 'आइटम'}`;
+
+      const grid = document.getElementById('billing-catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 text-center py-10 text-slate-400 text-sm">No matching commodity found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const inCart = appState.cart.find(c => c.itemId === item.id);
+        const lowStock = item.stock <= 15;
+        const primaryName = getItemDisplayName(item);
+        const secondaryName = getItemSecondaryName(item);
+
+        return `
+          <div class="p-3 rounded-2xl border ${inCart ? 'border-emerald-600 bg-emerald-50/40' : 'border-stone-200 bg-white hover:border-amber-400'} shadow-sm transition flex flex-col justify-between gap-2.5">
+            
+            <!-- Top Row: Photo SVG Tile + Title & Stock -->
+            <div class="flex items-start gap-3">
+              ${getProductPhotoSVG(item.visual, item.badge)}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-1">
+                  <h3 class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug line-clamp-2">${primaryName}</h3>
+                </div>
+                <p class="text-[11px] text-slate-500 truncate mt-0.5">${secondaryName}</p>
+                <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-stone-100 text-slate-700 border border-stone-200 text-[10px] font-bold">${item.unit}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${lowStock ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-800'}">
+                    Stock: ${item.stock}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Editable Today's Rate Input + Quick Add Buttons -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
+              <div class="flex items-center gap-1 bg-amber-50/80 border border-amber-200 rounded-lg px-2 py-1">
+                <span class="text-[10px] font-bold text-amber-900">Rate ₹</span>
+                <input type="number" value="${item.rate || ''}" placeholder="0"
+                  onchange="updateItemTodayRate(${item.id}, this.value)"
+                  title="Edit Today's Rate"
+                  class="w-16 bg-white border border-amber-300 rounded px-1.5 py-0.5 text-xs font-extrabold text-slate-900 text-right focus:outline-none focus:ring-1 focus:ring-emerald-700" />
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button onclick="addToCart(${item.id}, 1)" class="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-sm transition">
+                  +1 Add
+                </button>
+                <button onclick="addToCart(${item.id}, 5)" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-800 text-xs font-bold border border-stone-300 transition">
+                  +5
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(itemId, qtyToAdd = 1) {
+      const item = appState.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const existing = appState.cart.find(c => c.itemId === itemId);
+      if (existing) {
+        existing.qty += qtyToAdd;
+        existing.total = existing.qty * existing.rate;
+      } else {
+        appState.cart.push({
+          itemId: item.id,
+          name: item.en,
+          hiName: item.hi,
+          category: item.category,
+          unit: item.unit,
+          qty: qtyToAdd,
+          rate: item.rate || 0,
+          total: qtyToAdd * (item.rate || 0)
+        });
+      }
+      renderCart();
+      renderBillingCatalog();
+    }
+
+    function updateCartQty(itemId, newQty) {
+      const qty = parseInt(newQty, 10);
+      if (isNaN(qty) || qty <= 0) {
+        appState.cart = appState.cart.filter(c => c.itemId !== itemId);
+      } else {
+        const entry = appState.cart.find(c => c.itemId === itemId);
+        if (entry) {
+          entry.qty = qty;
+          entry.total = entry.qty * entry.rate;
+        }
+      }
+      renderCart();
+      renderBillingCatalog();
+    }
+
+    function updateCartRate(itemId, newRate) {
+      const rate = parseFloat(newRate);
+      const entry = appState.cart.find(c => c.itemId === itemId);
+      if (entry) {
+        entry.rate = isNaN(rate) || rate < 0 ? 0 : rate;
+        entry.total = entry.qty * entry.rate;
+      }
+      renderCart();
+    }
+
+    function syncCartRateToTodayBoard(itemId) {
+      const entry = appState.cart.find(c => c.itemId === itemId);
+      if (!entry) return;
+      updateItemTodayRate(itemId, entry.rate);
+    }
+
+    function clearCart() {
+      appState.cart = [];
+      document.getElementById('bill-hammali').value = 0;
+      document.getElementById('bill-freight').value = 0;
+      document.getElementById('bill-discount').value = 0;
+      renderCart();
+      renderBillingCatalog();
+    }
+
+    function setBillType(type) {
+      appState.billType = type;
+      const invBtn = document.getElementById('btn-type-invoice');
+      const estBtn = document.getElementById('btn-type-estimate');
+      if (type === 'INVOICE') {
+        invBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white shadow-sm';
+        estBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+      } else {
+        estBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm';
+        invBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      document.getElementById('cart-item-count').textContent = appState.cart.length;
+
+      if (appState.cart.length === 0) {
+        list.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Select items from the catalog on the left — adjust Quantity & Rate freely here</div>`;
+      } else {
+        list.innerHTML = appState.cart.map(c => {
+          const title = appState.lang === 'en' ? c.name : (c.hiName || c.name);
+          return `
+            <div class="py-2.5 flex flex-col gap-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">${title}</div>
+                  <div class="text-[11px] text-slate-500">${c.unit}</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="syncCartRateToTodayBoard(${c.itemId})" title="Save this rate as Today's Rate" class="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold">
+                    Set Today's Rate
+                  </button>
+                  <button onclick="updateCartQty(${c.itemId}, 0)" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-1">✕</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1">
+                  <button onclick="updateCartQty(${c.itemId}, ${c.qty - 1})" class="w-7 h-7 rounded-lg bg-stone-200 hover:bg-stone-300 font-bold text-sm">-</button>
+                  <input type="number" value="${c.qty}" min="1" onchange="updateCartQty(${c.itemId}, this.value)" class="w-12 text-center py-1 rounded-lg border border-stone-300 text-xs font-extrabold" />
+                  <button onclick="updateCartQty(${c.itemId}, ${c.qty + 1})" class="w-7 h-7 rounded-lg bg-stone-200 hover:bg-stone-300 font-bold text-sm">+</button>
+                </div>
+                <div class="flex items-center gap-1 text-xs">
+                  <span class="text-slate-500 font-semibold">Rate ₹</span>
+                  <input type="number" value="${c.rate}" min="0" onchange="updateCartRate(${c.itemId}, this.value)" class="w-20 text-right py-1 px-1.5 rounded-lg border border-emerald-400 bg-emerald-50/30 text-xs font-extrabold text-slate-900" />
+                </div>
+                <div class="text-xs font-extrabold text-emerald-900 w-20 text-right">${formatINR(c.total)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      recalculateCart();
+    }
+
+    function recalculateCart() {
+      const subtotal = appState.cart.reduce((sum, c) => sum + c.qty * c.rate, 0);
+      const totalPackages = appState.cart.reduce((sum, c) => sum + c.qty, 0);
+      const hammali = parseFloat(document.getElementById('bill-hammali').value) || 0;
+      const freight = parseFloat(document.getElementById('bill-freight').value) || 0;
+      const discount = parseFloat(document.getElementById('bill-discount').value) || 0;
+
+      const grandTotal = Math.max(0, subtotal + hammali + freight - discount);
+
+      document.getElementById('cart-total-packages').textContent = `${totalPackages} Units`;
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('cart-grand-total').textContent = formatINR(grandTotal);
+
+      handlePaymentModeChange(grandTotal);
+    }
+
+    function handlePaymentModeChange(passedGrandTotal) {
+      const subtotal = appState.cart.reduce((sum, c) => sum + c.qty * c.rate, 0);
+      const hammali = parseFloat(document.getElementById('bill-hammali').value) || 0;
+      const freight = parseFloat(document.getElementById('bill-freight').value) || 0;
+      const discount = parseFloat(document.getElementById('bill-discount').value) || 0;
+      const grandTotal = passedGrandTotal !== undefined ? passedGrandTotal : Math.max(0, subtotal + hammali + freight - discount);
+
+      const mode = document.getElementById('bill-payment-mode').value;
+      const paidInput = document.getElementById('bill-paid-amount');
+
+      if (mode === 'CASH' || mode === 'UPI') {
+        paidInput.value = grandTotal;
+      } else if (mode === 'CREDIT') {
+        paidInput.value = 0;
+      }
+      updateDuePreview(grandTotal);
+    }
+
+    function updateDuePreview(passedGrandTotal) {
+      const subtotal = appState.cart.reduce((sum, c) => sum + c.qty * c.rate, 0);
+      const hammali = parseFloat(document.getElementById('bill-hammali').value) || 0;
+      const freight = parseFloat(document.getElementById('bill-freight').value) || 0;
+      const discount = parseFloat(document.getElementById('bill-discount').value) || 0;
+      const grandTotal = passedGrandTotal !== undefined ? passedGrandTotal : Math.max(0, subtotal + hammali + freight - discount);
+
+      const paid = parseFloat(document.getElementById('bill-paid-amount').value) || 0;
+      const due = Math.max(0, grandTotal - paid);
+      document.getElementById('cart-due-amount').textContent = formatINR(due);
+    }
+
+    function saveWholesaleBill(openPrintAfter) {
+      if (appState.cart.length === 0) {
+        showToast('Please add at least one item to the bill!', '⚠️');
+        return;
+      }
+
+      const billDate = document.getElementById('bill-date').value || '2026-11-30';
+      const partyId = document.getElementById('bill-party-select').value;
+      const party = appState.parties.find(p => p.id === partyId) || appState.parties[0];
+
+      const subtotal = appState.cart.reduce((sum, c) => sum + c.qty * c.rate, 0);
+      const hammali = parseFloat(document.getElementById('bill-hammali').value) || 0;
+      const freight = parseFloat(document.getElementById('bill-freight').value) || 0;
+      const discount = parseFloat(document.getElementById('bill-discount').value) || 0;
+      const grandTotal = Math.max(0, subtotal + hammali + freight - discount);
+      const paymentMode = document.getElementById('bill-payment-mode').value;
+      const paidAmount = Math.min(grandTotal, parseFloat(document.getElementById('bill-paid-amount').value) || 0);
+      const dueAmount = Math.max(0, grandTotal - paidAmount);
+
+      const cleanDateTag = billDate.replace(/-/g, '').slice(2);
+      const billNo = `HTC-${cleanDateTag}-${String(appState.bills.length + 1).padStart(2, '0')}`;
+
+      const newBill = {
+        billNo,
+        date: billDate,
+        type: appState.billType,
+        partyId: party.id,
+        partyName: party.name,
+        items: appState.cart.map(c => ({ ...c, total: c.qty * c.rate })),
+        hammali,
+        freight,
+        discount,
+        subtotal,
+        grandTotal,
+        paymentMode,
+        paidAmount,
+        dueAmount
+      };
+
+      if (appState.billType === 'INVOICE') {
+        newBill.items.forEach(sold => {
+          const stockItem = appState.items.find(i => i.id === sold.itemId);
+          if (stockItem) {
+            stockItem.stock = Math.max(0, stockItem.stock - sold.qty);
+          }
+        });
+      }
+
+      appState.bills.unshift(newBill);
+      saveState();
+      clearCart();
+      showToast(`Bill ${billNo} saved (${formatINR(grandTotal)})!`, '✅');
+
+      if (openPrintAfter) {
+        document.getElementById('report-date-picker').value = billDate;
+        switchTab('reports');
+        setTimeout(() => {
+          exportReportToPDF();
+        }, 350);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. ANY-DATE DAILY REPORT & ONE-CLICK PDF EXPORT
+    // -----------------------------------------------------------------------
+    function setReportPresetDate(preset) {
+      const picker = document.getElementById('report-date-picker');
+      if (preset === 'TODAY') picker.value = '2026-11-30';
+      if (preset === 'YESTERDAY') picker.value = '2026-11-29';
+      if (preset === '20_DAYS_AGO') picker.value = '2026-11-10';
+      if (preset === '2_YEARS_AGO') picker.value = '2024-11-20';
+      if (preset === '6_YEARS_AGO') picker.value = '2020-11-30';
+      renderDailyReport();
+    }
+
+    function renderDailyReport() {
+      const selectedDate = document.getElementById('report-date-picker').value || '2026-11-30';
+      document.getElementById('pdf-report-date-display').textContent = `Date: ${formatDisplayDate(selectedDate)} (${selectedDate})`;
+      document.getElementById('pdf-generated-time').textContent = `Report Printed: 30 Nov 2026`;
+
+      const dayBills = appState.bills.filter(b => b.date === selectedDate);
+
+      let totalSales = 0;
+      let totalUnits = 0;
+      let totalCash = 0;
+      let totalUpi = 0;
+      let totalReceived = 0;
+      let totalCredit = 0;
+
+      const categoryMap = {};
+      CATEGORIES.filter(c => c.id !== 'ALL').forEach(c => {
+        categoryMap[c.id] = { name: `${c.en} (${c.hi})`, icon: c.icon, units: 0, amount: 0 };
+      });
+
+      const itemConsolidatedMap = {};
+
+      dayBills.forEach(bill => {
+        totalSales += bill.grandTotal;
+        totalReceived += bill.paidAmount;
+        totalCredit += bill.dueAmount;
+
+        if (bill.paymentMode === 'CASH') totalCash += bill.paidAmount;
+        else if (bill.paymentMode === 'UPI') totalUpi += bill.paidAmount;
+        else if (bill.paymentMode === 'PARTIAL') totalCash += bill.paidAmount;
+
+        bill.items.forEach(it => {
+          totalUnits += it.qty;
+          if (categoryMap[it.category]) {
+            categoryMap[it.category].units += it.qty;
+            categoryMap[it.category].amount += it.total;
+          }
+
+          const key = it.name + '_' + it.unit;
+          if (!itemConsolidatedMap[key]) {
+            const catObj = CATEGORIES.find(c => c.id === it.category);
+            itemConsolidatedMap[key] = {
+              name: it.name,
+              categoryName: catObj ? catObj.en : it.category,
+              unit: it.unit,
+              qty: 0,
+              amount: 0
+            };
+          }
+          itemConsolidatedMap[key].qty += it.qty;
+          itemConsolidatedMap[key].amount += it.total;
+        });
+      });
+
+      document.getElementById('rep-total-sales').textContent = formatINR(totalSales);
+      document.getElementById('rep-total-bills').textContent = `${dayBills.length} Bills`;
+      document.getElementById('rep-total-units').textContent = `${totalUnits} Units`;
+      document.getElementById('rep-total-received').textContent = formatINR(totalReceived);
+      document.getElementById('rep-cash-upi-split').textContent = `Cash: ${formatINR(totalCash)} | UPI: ${formatINR(totalUpi)}`;
+      document.getElementById('rep-total-credit').textContent = formatINR(totalCredit);
+
+      // Category Table
+      const catTbody = document.getElementById('rep-category-tbody');
+      catTbody.innerHTML = Object.values(categoryMap).map(c => {
+        const pct = totalSales > 0 ? ((c.amount / totalSales) * 100).toFixed(1) : '0.0';
+        return `
+          <tr>
+            <td class="py-2 px-3 font-bold text-slate-800">${c.icon} ${c.name}</td>
+            <td class="py-2 px-3 text-right font-semibold">${c.units} Units</td>
+            <td class="py-2 px-3 text-right font-extrabold text-emerald-900">${formatINR(c.amount)}</td>
+            <td class="py-2 px-3 text-right text-slate-600">${pct}%</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-emerald-50 font-extrabold text-emerald-950">
+          <td class="py-2.5 px-3">Grand Total (All Categories)</td>
+          <td class="py-2.5 px-3 text-right">${totalUnits} Units</td>
+          <td class="py-2.5 px-3 text-right">${formatINR(totalSales)}</td>
+          <td class="py-2.5 px-3 text-right">100%</td>
+        </tr>
+      `;
+
+      // Consolidated Item-wise Table
+      const itemsTbody = document.getElementById('rep-items-tbody');
+      const consolidatedItems = Object.values(itemConsolidatedMap).sort((a, b) => b.amount - a.amount);
+      if (consolidatedItems.length === 0) {
+        itemsTbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No sales recorded on ${formatDisplayDate(selectedDate)}.</td></tr>`;
+      } else {
+        itemsTbody.innerHTML = consolidatedItems.map((it, idx) => {
+          const avgRate = it.qty > 0 ? Math.round(it.amount / it.qty) : 0;
+          return `
+            <tr>
+              <td class="py-2 px-3 text-slate-500">${idx + 1}</td>
+              <td class="py-2 px-3 font-bold text-slate-900">${it.name}</td>
+              <td class="py-2 px-3 text-xs text-slate-600">${it.categoryName}</td>
+              <td class="py-2 px-3 text-xs text-slate-600">${it.unit}</td>
+              <td class="py-2 px-3 text-right font-bold text-amber-900">${it.qty}</td>
+              <td class="py-2 px-3 text-right text-slate-600">${formatINR(avgRate)}</td>
+              <td class="py-2 px-3 text-right font-extrabold text-emerald-900">${formatINR(it.amount)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Bill-by-Bill Register
+      const billsTbody = document.getElementById('rep-bills-tbody');
+      if (dayBills.length === 0) {
+        billsTbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No invoices on this date. Use Quick Jump buttons above (e.g., 20 Days Ago or 6 Years Ago) to view historical records.</td></tr>`;
+      } else {
+        billsTbody.innerHTML = dayBills.map(b => {
+          const pkgCount = b.items.reduce((s, i) => s + i.qty, 0);
+          const itemSummary = b.items.map(i => `${i.name} (${i.qty} × ₹${i.rate})`).join(', ');
+          return `
+            <tr>
+              <td class="py-2 px-3 font-bold text-slate-800 whitespace-nowrap">${b.billNo}</td>
+              <td class="py-2 px-3 font-bold text-slate-900">${b.partyName}</td>
+              <td class="py-2 px-3 text-xs text-slate-600">${itemSummary}</td>
+              <td class="py-2 px-3 text-right font-semibold whitespace-nowrap">${pkgCount}</td>
+              <td class="py-2 px-3 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatINR(b.grandTotal)}</td>
+              <td class="py-2 px-3 text-right font-semibold text-emerald-800 whitespace-nowrap">${formatINR(b.paidAmount)}</td>
+              <td class="py-2 px-3 text-right font-bold ${b.dueAmount > 0 ? 'text-rose-700' : 'text-slate-400'} whitespace-nowrap">${formatINR(b.dueAmount)}</td>
+              <td class="no-print py-2 px-3 text-center">
+                <button onclick="exportReportToPDF()" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-slate-700 border border-stone-300">PDF</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function exportReportToPDF() {
+      showToast('Opening A4 PDF / Print Dialog — choose "Save as PDF"', '📄');
+      setTimeout(() => {
+        window.print();
+      }, 250);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. DAILY RATE BOARD & INVENTORY TABLE
+    // -----------------------------------------------------------------------
+    function populateCategoryDropdowns() {
+      const invSelect = document.getElementById('inv-category-filter');
+      const modalSelect = document.getElementById('new-item-category');
+      const realCats = CATEGORIES.filter(c => c.id !== 'ALL');
+
+      invSelect.innerHTML = `<option value="ALL">All Categories (सभी कैटेगरी)</option>` +
+        realCats.map(c => `<option value="${c.id}">${c.icon} ${c.en} (${c.hi})</option>`).join('');
+
+      modalSelect.innerHTML = realCats.map(c => `<option value="${c.id}">${c.icon} ${c.en} (${c.hi})</option>`).join('');
+    }
+
+    function clearAllDailyRates() {
+      appState.items.forEach(it => { it.rate = 0; });
+      saveState();
+      renderRateBoardTable();
+      renderBillingCatalog();
+      showToast('All rates cleared — enter custom rates freely during billing', '📈');
+    }
+
+    function renderRateBoardTable() {
+      const q = (document.getElementById('inv-search').value || '').toLowerCase().trim();
+      const catFilter = document.getElementById('inv-category-filter').value;
+      const lowOnly = document.getElementById('inv-low-stock-only').checked;
+
+      const filtered = appState.items.filter(it => {
+        const mCat = catFilter === 'ALL' || it.category === catFilter;
+        const mQ = !q || it.en.toLowerCase().includes(q) || it.hi.toLowerCase().includes(q) || it.unit.toLowerCase().includes(q);
+        const mLow = !lowOnly || it.stock <= 15;
+        return mCat && mQ && mLow;
+      });
+
+      const tbody = document.getElementById('inventory-tbody');
+      tbody.innerHTML = filtered.map(it => {
+        const catObj = CATEGORIES.find(c => c.id === it.category);
+        const isLow = it.stock <= 15;
+        return `
+          <tr class="hover:bg-stone-50">
+            <td class="py-2.5 px-4">
+              <div class="flex items-center gap-3">
+                ${getProductPhotoSVG(it.visual, it.badge)}
+                <div>
+                  <div class="font-extrabold text-slate-900 text-sm">${getItemDisplayName(it)}</div>
+                  <div class="text-xs text-slate-500">${getItemSecondaryName(it)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-2.5 px-4 text-xs font-bold text-slate-600">${catObj ? catObj.icon + ' ' + catObj.en : it.category}</td>
+            <td class="py-2.5 px-4 text-xs font-semibold text-slate-700">${it.unit}</td>
+            <td class="py-2.5 px-4 text-right">
+              <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+                <span class="text-xs font-bold text-amber-900">₹</span>
+                <input type="number" value="${it.rate || ''}" placeholder="Enter rate"
+                  onchange="updateItemTodayRate(${it.id}, this.value)"
+                  class="w-20 bg-white border border-amber-300 rounded px-2 py-1 text-sm font-extrabold text-slate-900 text-right" />
+              </div>
+            </td>
+            <td class="py-2.5 px-4 text-right">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-800'}">
+                ${it.stock} Units
+              </span>
+            </td>
+            <td class="py-2.5 px-4 text-center">
+              <button onclick="quickRestock(${it.id}, 10)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-800 text-xs font-bold border border-stone-300">
+                +10 Stock
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function quickRestock(itemId, addQty) {
+      const item = appState.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.stock += addQty;
+      saveState();
+      renderRateBoardTable();
+      renderBillingCatalog();
+      showToast(`Added +${addQty} units to ${getItemDisplayName(item)}`, '📦');
+    }
+
+    function openAddItemModal() {
+      document.getElementById('modal-new-item').classList.remove('hidden');
+      document.getElementById('modal-new-item').classList.add('flex');
+    }
+
+    function saveNewItem() {
+      const category = document.getElementById('new-item-category').value;
+      const en = document.getElementById('new-item-en').value.trim();
+      const hi = document.getElementById('new-item-hi').value.trim() || en;
+      const unit = document.getElementById('new-item-unit').value.trim();
+      const rate = parseFloat(document.getElementById('new-item-rate').value) || 0;
+      const stock = parseInt(document.getElementById('new-item-stock').value, 10) || 0;
+
+      if (!en || !unit) {
+        showToast('Please enter item name and packing unit', '⚠️');
+        return;
+      }
+
+      const visualMap = {
+        GHEE_ALL: 'GHEE_COW',
+        EDIBLE_OILS: 'OIL_MUSTARD',
+        SPICES_DRY: 'SPICE_MIRCH',
+        SUGAR_GUR: 'SUGAR_GUR',
+        GRAINS_PULSES: 'GRAIN_PULSES',
+        FMCG_KIRANA: 'KIRANA_PACK'
+      };
+
+      const newId = Date.now();
+      appState.items.unshift({
+        id: newId,
+        category,
+        visual: visualMap[category] || 'KIRANA_PACK',
+        badge: 'NEW',
+        en,
+        hi,
+        unit,
+        rate,
+        stock
+      });
+      saveState();
+      closeModal('modal-new-item');
+      document.getElementById('new-item-en').value = '';
+      document.getElementById('new-item-hi').value = '';
+      document.getElementById('new-item-unit').value = '';
+      document.getElementById('new-item-rate').value = '';
+      renderRateBoardTable();
+      renderBillingCatalog();
+      showToast(`Added "${en}" to catalog!`, '✅');
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. PARTY KHATA & UDHAR MANAGEMENT
+    // -----------------------------------------------------------------------
+    function renderPartySelect() {
+      const select = document.getElementById('bill-party-select');
+      select.innerHTML = appState.parties.map(p =>
+        `<option value="${p.id}">${p.name} (${p.city})</option>`
+      ).join('');
+    }
+
+    function getPartyFinancials(party) {
+      const partyBills = appState.bills.filter(b => b.partyId === party.id && b.type === 'INVOICE');
+      const totalBilled = partyBills.reduce((s, b) => s + b.grandTotal, 0);
+      const totalPaidInBills = partyBills.reduce((s, b) => s + b.paidAmount, 0);
+      const extraPayments = appState.payments
+        .filter(pay => pay.partyId === party.id)
+        .reduce((s, pay) => s + pay.amount, 0);
+
+      const netDue = Math.max(0, (party.openingDue || 0) + totalBilled - totalPaidInBills - extraPayments);
+      return { totalBilled, totalPaid: totalPaidInBills + extraPayments, netDue, billCount: partyBills.length };
+    }
+
+    function renderKhataCards() {
+      const grid = document.getElementById('khata-cards-grid');
+      grid.innerHTML = appState.parties.map(p => {
+        const fin = getPartyFinancials(p);
+        return `
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-slate-900 text-base">${p.name}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">📍 ${p.city} | 📞 ${p.phone}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-slate-700 text-xs font-bold">${fin.billCount} Bills</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-stone-100 text-xs">
+                <div>
+                  <span class="text-slate-500 block">Total Business</span>
+                  <span class="font-extrabold text-slate-800 text-sm">${formatINR(fin.totalBilled)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">Pending Udhar</span>
+                  <span class="font-extrabold text-sm ${fin.netDue > 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatINR(fin.netDue)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="openReceivePaymentModal('${p.id}')" class="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition">
+                💰 Record Payment Received
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNewPartyModal() {
+      document.getElementById('modal-new-party').classList.remove('hidden');
+      document.getElementById('modal-new-party').classList.add('flex');
+    }
+
+    function saveNewParty() {
+      const name = document.getElementById('new-party-name').value.trim();
+      const phone = document.getElementById('new-party-phone').value.trim() || '-';
+      const city = document.getElementById('new-party-city').value.trim() || 'Local Mandi';
+      const openingDue = parseFloat(document.getElementById('new-party-opening').value) || 0;
+
+      if (!name) {
+        showToast('Please enter Party / Shop name', '⚠️');
+        return;
+      }
+
+      const newId = 'P' + Date.now();
+      appState.parties.unshift({ id: newId, name, phone, city, openingDue });
+      saveState();
+      closeModal('modal-new-party');
+      document.getElementById('new-party-name').value = '';
+      document.getElementById('new-party-phone').value = '';
+      document.getElementById('new-party-city').value = '';
+      document.getElementById('new-party-opening').value = '0';
+      renderPartySelect();
+      renderKhataCards();
+      showToast(`Party "${name}" added!`, '✅');
+    }
+
+    function openReceivePaymentModal(partyId) {
+      const party = appState.parties.find(p => p.id === partyId);
+      if (!party) return;
+      const fin = getPartyFinancials(party);
+      document.getElementById('pay-party-id').value = party.id;
+      document.getElementById('pay-party-title').textContent = `${party.name} (${party.city})`;
+      document.getElementById('pay-party-due-label').textContent = `Total Pending Udhar: ${formatINR(fin.netDue)}`;
+      document.getElementById('pay-amount-input').value = fin.netDue > 0 ? fin.netDue : '';
+      document.getElementById('modal-receive-payment').classList.remove('hidden');
+      document.getElementById('modal-receive-payment').classList.add('flex');
+    }
+
+    function confirmReceivePayment() {
+      const partyId = document.getElementById('pay-party-id').value;
+      const amount = parseFloat(document.getElementById('pay-amount-input').value);
+      const mode = document.getElementById('pay-mode-input').value;
+
+      if (isNaN(amount) || amount <= 0) {
+        showToast('Please enter a valid payment amount', '⚠️');
+        return;
+      }
+
+      appState.payments.push({
+        id: 'PAY-' + Date.now(),
+        partyId,
+        amount,
+        mode,
+        date: '2026-11-30'
+      });
+      saveState();
+      closeModal('modal-receive-payment');
+      renderKhataCards();
+      showToast(`Recorded ${formatINR(amount)} payment!`, '✅');
+    }
+
+    function closeModal(modalId) {
+      const m = document.getElementById(modalId);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. INITIALIZATION ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.onload = function () {
+      loadState();
+      document.getElementById('bill-date').value = '2026-11-30';
+      document.getElementById('report-date-picker').value = '2026-11-30';
+
+      renderCategoryPills();
+      populateCategoryDropdowns();
+      renderPartySelect();
+      renderBillingCatalog();
+      renderCart();
+      renderDailyReport();
+    };
+  </script>
+</body>
+</html>
